@@ -6,7 +6,7 @@ This repository studies how machine-learning NIDS can be evaded by adversarial p
 
 * `nids_v2/` — the audited, reproducible pipeline (data audit, feasible-attacker model, 9 classifiers + autoencoder, 4 attacks, statistics, defenses);
 * `results/`, `figures/` — every table and figure of the paper, plus the per-seed raw results they are computed from;
-* `paper/` — the manuscript (IEEE Access template) and its bibliography;
+* `paper/` — the manuscript (IEEE Access template);
 * `old/` — the **earlier versions** of the project (v0 scripts, v1 notebooks and results, planning documents). It is kept for history only: several of its headline results turned out to be artifacts (see [What was wrong with v1](#what-was-wrong-with-v1-and-what-changed)).
 
 ---
@@ -40,8 +40,7 @@ This repository studies how machine-learning NIDS can be evaded by adversarial p
 ├── figures/                      paper figures (.pdf vector + .png 300 dpi)
 │
 ├── paper/
-│   ├── manuscript_IEEE_Access.docx / .pdf   the manuscript (the PDF is a preview rendering)
-│   └── references.bib
+│   └── manuscript_IEEE_Access.docx / .pdf   the manuscript (the PDF is a preview rendering)
 │
 ├── data/README.md                where to put the datasets (not tracked)
 │

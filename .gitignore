@@ -1,21 +1,27 @@
-# Environments
+# --- environments ---
 conda/
 env/
 venv/
+.venv/
 Miniconda3-latest-Linux-x86_64.sh
 
-# Data
+# --- large / regenerable artefacts (see data/README.md and README.md for how to recreate) ---
+data/*
+!data/README.md
+models/
+*.pkl
+*.pt
 *.npy
 *.parquet
 *.zip
-data/
-datasets/
 
-# Models
-*.pkl
-models/
+# --- editor lock files ---
+.~lock.*
 
-# Cache
+# --- python / node / editor noise ---
 __pycache__/
 *.pyc
 .ipynb_checkpoints/
+node_modules/
+.DS_Store
+*.tmp

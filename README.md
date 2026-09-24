@@ -67,9 +67,36 @@ Everything below is computed from `results/` (10 seeds on CSE-CIC-IDS2018, 5 on 
 | How much is just noise? | Random *feasible* perturbations at the same budget already evade **10–40%** of flows, so all transfer results are reported net of this control. |
 | Does transfer depend on model family? | Yes, within-family > cross-family (exact permutation test, p = 0.004–0.011), but the effect is carried mainly by the **linear** family. |
 | Do adaptive multi-layer attacks help? | At **equal budget** the gain over a standard attack is 4–25 pp (1–4 pp on CIC-IDS-2017), not +51 pp; layered defenses stay materially harder to evade. |
+| Does it hold on a second dataset? | Mostly: the validity and transfer findings replicate on CIC-IDS-2017; the adaptive-attack gain (1–4 pp) and the tree-model vulnerability do not carry over in size (see [Datasets](#datasets-which-ones-why-and-what-changed)). |
 | Does adversarial training work? | Attack-only training looks near-perfect but learns a **perturbation signature** (false positives on perturbed benign flows: 5% -> 21% MLP, 3% -> 41% XGB). Adding perturbed benign flows removes the artifact. |
 
 Details, tables and figures: `paper/manuscript_IEEE_Access.pdf`, `results/tables/`, `figures/`. The manuscript covers the CSE-CIC-IDS2018 study (Sections III–VI-G) and the CIC-IDS-2017 replication (Section VI-H).
+
+---
+
+## Datasets: which ones, why, and what changed
+
+| Version | Dataset(s) | Why |
+|---|---|---|
+| v0 scripts and first v1 notebooks (`old/`) | CIC-IDS-2017 only (parquet release; the v0 scripts point to the Kaggle `dhoogla/cicids2017` mirror); SMOTE is used in `adversarial_nids_executed.ipynb` | starting point of the project |
+| v1 second notebook (`old/`) | **CSE-CIC-IDS2018 only** (2017 dropped) | SMOTE was dropped because synthetic flows distort real feature distributions, so the data was rebuilt from real flows with class-stratified under-sampling on the larger, more varied 2018 release |
+| **v2 (this repo), main study** | **CSE-CIC-IDS2018**, audited and de-duplicated: 443,276 flows, 9 attack classes, 50:50 benign/attack | 2018 stays the main dataset because it has more attack families and far more flows |
+| **v2, replication** | **CIC-IDS-2017**, same audit rules and the same pipeline unchanged: 189,558 flows, 10 attack classes | see below |
+
+**Why 2017 was added back as a replication.** v1 drew every conclusion from a single dataset, and a single-dataset study cannot say whether its findings are properties of attacks and models or just of one benchmark. Rather than re-tune anything, the identical pipeline (same audit, features, models, attacks, budgets, statistics) was run on CIC-IDS-2017 (5 seeds; 10 seeds on 2018) purely to check which conclusions generalise. It is reported in the paper as a separate section (Section VI-H, Table IX) and not mixed into the 2018 numbers.
+
+**What replicated and what did not** (`results/tables/*_cic2017_robust.csv`, `figures/*_cic2017_robust.*`):
+
+| Result | CSE-CIC-IDS2018 | CIC-IDS-2017 | Verdict |
+|---|---|---|---|
+| Unconstrained attacks produce invalid flows | 89–100% of flows violate a rule | 90–100% | replicates |
+| Feasible-attacker evasion | 28–76% | 8–44% | same pattern, lower (this data is easier: clean F1 0.954–0.995 vs 0.863–0.939) |
+| Random feasible perturbations already evade | 10–40% | 2–15% | replicates (smaller) |
+| Within-family transfer > cross-family, carried by the linear family | p = 0.004–0.011 | p = 0.036–0.039 (5 seeds) | replicates |
+| Adaptive attack gain over standard at equal budget (classifier + autoencoder) | 4–25 pp | 1–4 pp | **does not carry over in size**: the autoencoder is a much stronger detector on 2017 |
+| Tree models reach 50% attack-induced evasion within the budget range | yes (rho 0.44–0.80) | **never** | **does not carry over** |
+
+The data audit was applied to both: the 2017 release we use has only 566 conflicting rows (0.024%) versus 423,127 (4.4%) in 2018, which is one more reason the audit mattered for 2018 in particular. Limitation: the exact provenance of the 2017 parquet files still has to be confirmed by the authors; the v0 scripts suggest the Kaggle `dhoogla/cicids2017` release (see `data/README.md`).
 
 ---
 

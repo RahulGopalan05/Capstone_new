@@ -96,7 +96,7 @@ Details, tables and figures: `paper/manuscript_IEEE_Access.pdf`, `results/tables
 | Adaptive attack gain over standard at equal budget (classifier + autoencoder) | 4–25 pp | 1–4 pp | **does not carry over in size**: the autoencoder is a much stronger detector on 2017 |
 | Tree models reach 50% attack-induced evasion within the budget range | yes (rho 0.44–0.80) | **never** | **does not carry over** |
 
-The data audit was applied to both: the 2017 release we use has only 566 conflicting rows (0.024%) versus 423,127 (4.4%) in 2018, which is one more reason the audit mattered for 2018 in particular. Limitation: the exact provenance of the 2017 parquet files still has to be confirmed by the authors; the v0 scripts suggest the Kaggle `dhoogla/cicids2017` release (see `data/README.md`).
+The data audit was applied to both: the 2017 release we use (Kaggle `dhoogla/cicids2017`) has only 566 conflicting rows (0.024%) versus 423,127 (4.4%) in 2018, which is one more reason the audit mattered for 2018 in particular.
 
 ---
 
@@ -178,7 +178,6 @@ Notes: seeds control the split, model initialisation, the attacked-flow sample a
 * The attacker model is feature-space with recomputed dependencies, **not** a packet-level attack; preservation of malicious function is not verified.
 * Two related CIC datasets only; CSE-CIC-IDS2018 has labeling/flow-construction issues beyond exact duplicates, and near-duplicates / temporal leakage cannot be ruled out because flow timestamps are not in the released files.
 * The second layer is one autoencoder type plus classifier pairs; the defense study covers one MLP and one tree ensemble.
-* Dataset provenance details (exact release/DOI) still need to be filled in `data/README.md` and the manuscript.
 
 ## Authors and contact
 

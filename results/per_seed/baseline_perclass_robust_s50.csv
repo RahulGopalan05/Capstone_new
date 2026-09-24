@@ -1,0 +1,91 @@
+seed,dataset,features,model,cls,n,rate
+50,cic2018,robust,LR,Benign,44328,0.9151100884316911
+50,cic2018,robust,LR,Bot,6000,0.96
+50,cic2018,robust,LR,DDOS attack-HOIC,6000,0.8201666666666667
+50,cic2018,robust,LR,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,LR,DDoS attacks-LOIC-HTTP,6000,0.9438333333333333
+50,cic2018,robust,LR,DoS attacks-GoldenEye,6000,0.9273333333333333
+50,cic2018,robust,LR,DoS attacks-Hulk,6000,0.9841666666666666
+50,cic2018,robust,LR,DoS attacks-Slowloris,1982,0.9757820383451059
+50,cic2018,robust,LR,Infilteration,6000,0.2638333333333333
+50,cic2018,robust,LR,SSH-Bruteforce,6000,1.0
+50,cic2018,robust,SVM,Benign,44328,0.9056803826024183
+50,cic2018,robust,SVM,Bot,6000,0.9605
+50,cic2018,robust,SVM,DDOS attack-HOIC,6000,0.8201666666666667
+50,cic2018,robust,SVM,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,SVM,DDoS attacks-LOIC-HTTP,6000,0.9438333333333333
+50,cic2018,robust,SVM,DoS attacks-GoldenEye,6000,0.916
+50,cic2018,robust,SVM,DoS attacks-Hulk,6000,0.9868333333333333
+50,cic2018,robust,SVM,DoS attacks-Slowloris,1982,0.9702320887991928
+50,cic2018,robust,SVM,Infilteration,6000,0.1255
+50,cic2018,robust,SVM,SSH-Bruteforce,6000,1.0
+50,cic2018,robust,LR-L1,Benign,44328,0.9118841364374661
+50,cic2018,robust,LR-L1,Bot,6000,0.96
+50,cic2018,robust,LR-L1,DDOS attack-HOIC,6000,0.8201666666666667
+50,cic2018,robust,LR-L1,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,LR-L1,DDoS attacks-LOIC-HTTP,6000,0.9438333333333333
+50,cic2018,robust,LR-L1,DoS attacks-GoldenEye,6000,0.9198333333333333
+50,cic2018,robust,LR-L1,DoS attacks-Hulk,6000,0.9826666666666667
+50,cic2018,robust,LR-L1,DoS attacks-Slowloris,1982,0.9747729566094854
+50,cic2018,robust,LR-L1,Infilteration,6000,0.2625
+50,cic2018,robust,LR-L1,SSH-Bruteforce,6000,0.9996666666666667
+50,cic2018,robust,RF,Benign,44328,0.9722071828189858
+50,cic2018,robust,RF,Bot,6000,0.9966666666666667
+50,cic2018,robust,RF,DDOS attack-HOIC,6000,0.9906666666666667
+50,cic2018,robust,RF,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,RF,DDoS attacks-LOIC-HTTP,6000,0.9915
+50,cic2018,robust,RF,DoS attacks-GoldenEye,6000,1.0
+50,cic2018,robust,RF,DoS attacks-Hulk,6000,0.9996666666666667
+50,cic2018,robust,RF,DoS attacks-Slowloris,1982,0.9954591321897074
+50,cic2018,robust,RF,Infilteration,6000,0.3425
+50,cic2018,robust,RF,SSH-Bruteforce,6000,0.9998333333333334
+50,cic2018,robust,XGB,Benign,44328,0.9710792275762498
+50,cic2018,robust,XGB,Bot,6000,0.9976666666666667
+50,cic2018,robust,XGB,DDOS attack-HOIC,6000,0.9911666666666666
+50,cic2018,robust,XGB,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,XGB,DDoS attacks-LOIC-HTTP,6000,0.9881666666666666
+50,cic2018,robust,XGB,DoS attacks-GoldenEye,6000,1.0
+50,cic2018,robust,XGB,DoS attacks-Hulk,6000,1.0
+50,cic2018,robust,XGB,DoS attacks-Slowloris,1982,0.9949545913218971
+50,cic2018,robust,XGB,Infilteration,6000,0.36
+50,cic2018,robust,XGB,SSH-Bruteforce,6000,0.9998333333333334
+50,cic2018,robust,ET,Benign,44328,0.9681465439451362
+50,cic2018,robust,ET,Bot,6000,0.997
+50,cic2018,robust,ET,DDOS attack-HOIC,6000,0.9915
+50,cic2018,robust,ET,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,ET,DDoS attacks-LOIC-HTTP,6000,0.9903333333333333
+50,cic2018,robust,ET,DoS attacks-GoldenEye,6000,1.0
+50,cic2018,robust,ET,DoS attacks-Hulk,6000,0.9985
+50,cic2018,robust,ET,DoS attacks-Slowloris,1982,0.9949545913218971
+50,cic2018,robust,ET,Infilteration,6000,0.3416666666666667
+50,cic2018,robust,ET,SSH-Bruteforce,6000,0.9998333333333334
+50,cic2018,robust,MLP-A,Benign,44328,0.9880436744269987
+50,cic2018,robust,MLP-A,Bot,6000,0.992
+50,cic2018,robust,MLP-A,DDOS attack-HOIC,6000,0.991
+50,cic2018,robust,MLP-A,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,MLP-A,DDoS attacks-LOIC-HTTP,6000,0.9785
+50,cic2018,robust,MLP-A,DoS attacks-GoldenEye,6000,1.0
+50,cic2018,robust,MLP-A,DoS attacks-Hulk,6000,1.0
+50,cic2018,robust,MLP-A,DoS attacks-Slowloris,1982,0.9909182643794148
+50,cic2018,robust,MLP-A,Infilteration,6000,0.20783333333333334
+50,cic2018,robust,MLP-A,SSH-Bruteforce,6000,0.9996666666666667
+50,cic2018,robust,MLP-B,Benign,44328,0.9762903807976899
+50,cic2018,robust,MLP-B,Bot,6000,0.9923333333333333
+50,cic2018,robust,MLP-B,DDOS attack-HOIC,6000,0.993
+50,cic2018,robust,MLP-B,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,MLP-B,DDoS attacks-LOIC-HTTP,6000,0.9836666666666667
+50,cic2018,robust,MLP-B,DoS attacks-GoldenEye,6000,1.0
+50,cic2018,robust,MLP-B,DoS attacks-Hulk,6000,0.9996666666666667
+50,cic2018,robust,MLP-B,DoS attacks-Slowloris,1982,0.9919273461150353
+50,cic2018,robust,MLP-B,Infilteration,6000,0.2836666666666667
+50,cic2018,robust,MLP-B,SSH-Bruteforce,6000,0.9998333333333334
+50,cic2018,robust,MLP-C,Benign,44328,0.9776890452986825
+50,cic2018,robust,MLP-C,Bot,6000,0.9921666666666666
+50,cic2018,robust,MLP-C,DDOS attack-HOIC,6000,0.9928333333333333
+50,cic2018,robust,MLP-C,DDOS attack-LOIC-UDP,346,1.0
+50,cic2018,robust,MLP-C,DDoS attacks-LOIC-HTTP,6000,0.9843333333333333
+50,cic2018,robust,MLP-C,DoS attacks-GoldenEye,6000,1.0
+50,cic2018,robust,MLP-C,DoS attacks-Hulk,6000,0.9986666666666667
+50,cic2018,robust,MLP-C,DoS attacks-Slowloris,1982,0.9894046417759839
+50,cic2018,robust,MLP-C,Infilteration,6000,0.2585
+50,cic2018,robust,MLP-C,SSH-Bruteforce,6000,0.9998333333333334

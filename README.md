@@ -150,6 +150,15 @@ An independent review of the manuscript, cross-checked against this code and `re
 
 `nids_v2/verify_identities.py` is new: an independently-coded check (outside `constraints.py`) that adversarial flows satisfy the same CICFlowMeter feature identities as real flows, and that a zero perturbation maps a flow to itself exactly. The paper previously asserted this without a runnable check backing it.
 
+### F. Second-round verification (v2.2)
+
+Running `verify_identities.py` across all ten seeds (previously only checked on two) surfaced one more real bug:
+
+* `Schema`'s feasibility bounds (`self.lo`/`self.hi`) are fit from the training split (`schema_for`) but applied to test-split attack flows. One flow out of 10,000 checked at the real experiment sample size (seed 48, forward-packet count exceeding the training set's observed maximum) was silently clipped by this bound even under **zero perturbation**, violating the "unperturbed flows map to themselves exactly" invariant the module's docstring claims. Confirmed prevalence: 1/10,000 flows — this did not move any reported percentage, which are all whole numbers. Fixed in `constraints.py: Schema.apply()` by widening the clamp per-sample to never clip a flow below/above its own starting value. Re-verified identity-exact-match at zero perturbation across all 10 seeds (~1e-10, floating-point noise) after the fix.
+* With the fix, the identity-verification sample was expanded from 2 seeds to all 10; the honest aggregate range is **96%-100%** (previously reported as 97%-100% from the smaller sample).
+
+`nids_v2/packet_feasibility.py` is new: an independent packet-level proof-of-concept. For a sample of feasible-attacker adversarial flows, it synthesizes an actual packet sequence with `scapy` and re-extracts flow features with `nfstream` — a tool sharing no code with `constraints.py` or the original CICFlowMeter-labelled dataset — to check whether gross flow statistics (packet counts, byte totals, flow duration) survive independent re-extraction. Result: 10/12 sampled flows (83%) matched within 5% on all five checked quantities; see `results/tables/packet_feasibility.csv`. This is a small-sample feasibility check, not a claim that full packet-level fidelity or preservation of malicious function holds in general.
+
 ---
 
 ## Reproducing the results
@@ -171,8 +180,10 @@ python -m nids_v2.experiments 42,43,44,45,46 all cic2017
 # 5. aggregate tables and figures
 python -m nids_v2.analysis robust audit
 python -m nids_v2.analysis cic2017_robust
-# 6. independent identity check (optional, ~1 min)
+# 6. independent identity check (optional, ~1 min per seed)
 python -m nids_v2.verify_identities 42
+# 7. independent packet-level feasibility check (optional, requires scapy + nfstream, ~2 min)
+python -m nids_v2.packet_feasibility 42
 ```
 
 Regenerating only the tables/figures from the committed results (no data or GPU needed):
@@ -186,7 +197,7 @@ Notes: seeds control the split, model initialisation, the attacked-flow sample a
 
 ## Known limitations
 
-* The attacker model is feature-space with recomputed dependencies, **not** a packet-level attack; preservation of malicious function is not verified.
+* The attacker model is feature-space with recomputed dependencies, **not** a packet-level attack by construction; preservation of malicious function is not verified. A packet-level proof-of-concept (`nids_v2/packet_feasibility.py`) confirms gross flow statistics are independently reproducible for 10/12 (83%) of a small sample of adversarial flows — this is a feasibility check, not a general claim.
 * Two related CIC datasets only; CSE-CIC-IDS2018 has labeling/flow-construction issues beyond exact duplicates, and near-duplicates / temporal leakage cannot be ruled out because flow timestamps are not in the released files.
 * The second layer is one autoencoder type plus classifier pairs; the defense study covers one MLP and one tree ensemble.
 

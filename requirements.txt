@@ -6,3 +6,5 @@ torch==2.7.1
 xgboost==3.2.0
 matplotlib==3.10.8
 pyarrow==22.0.0
+scapy==2.8.0        # only needed for nids_v2/packet_feasibility.py
+nfstream==6.6.0      # only needed for nids_v2/packet_feasibility.py

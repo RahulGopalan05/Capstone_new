@@ -90,7 +90,10 @@ class Schema:
         zero = torch.zeros((), dtype=torch.float64, device=self.device)
 
         xf = x0[:, self.fi] + u * self.budget(x0)
-        xf = torch.minimum(torch.maximum(xf, self.lo[self.fi]), self.hi[self.fi])
+        x0f = x0[:, self.fi]
+        lo_i = torch.minimum(self.lo[self.fi], x0f)
+        hi_i = torch.maximum(self.hi[self.fi], x0f)
+        xf = torch.minimum(torch.maximum(xf, lo_i), hi_i)
         if finalize:
             xf = torch.where(self.int_free, torch.round(xf), xf)
         for j, i in enumerate(self.free_idx):

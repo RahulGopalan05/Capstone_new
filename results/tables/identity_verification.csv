@@ -1,22 +1,201 @@
-check,clean_rate,adversarial_rate,attack
-zero-perturbation maps a flow to itself (max abs diff),,1.1641532182693481e-10,
-Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A
-Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A
-Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A
-Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A
-Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A
-"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A
-"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9905,0.9905,PGD on MLP-A
-Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.969,0.97,PGD on MLP-A
-Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A
-Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9935,0.9935,PGD on MLP-A
-Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB
-Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB
-Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB
-Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB
-Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB
-"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB
-"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9905,0.9905,GCS on XGB
-Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.969,0.972,GCS on XGB
-Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB
-Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9935,0.9935,GCS on XGB
+check,clean_rate,adversarial_rate,attack,seed
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,42
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,42
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,42
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,42
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,42
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,42
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9875,0.9875,PGD on MLP-A,42
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9725,0.973,PGD on MLP-A,42
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,42
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9925,0.9925,PGD on MLP-A,42
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,42
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,42
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,42
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,42
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,42
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,42
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9875,0.9875,GCS on XGB,42
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9725,0.972,GCS on XGB,42
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,42
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9925,0.9925,GCS on XGB,42
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,43
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,43
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,43
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,43
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,43
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,43
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9925,0.9925,PGD on MLP-A,43
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9675,0.9675,PGD on MLP-A,43
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,43
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.994,0.994,PGD on MLP-A,43
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,43
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,43
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,43
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,43
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,43
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,43
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9925,0.9925,GCS on XGB,43
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9675,0.9685,GCS on XGB,43
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,43
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.994,0.994,GCS on XGB,43
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,44
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,44
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,44
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,44
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,44
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,44
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9895,0.9895,PGD on MLP-A,44
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9765,0.9765,PGD on MLP-A,44
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,44
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9925,0.9925,PGD on MLP-A,44
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,44
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,44
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,44
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,44
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,44
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,44
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9895,0.9895,GCS on XGB,44
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9765,0.977,GCS on XGB,44
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,44
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9925,0.992,GCS on XGB,44
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,45
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,45
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,45
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,45
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,45
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,45
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9895,0.9895,PGD on MLP-A,45
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.974,0.974,PGD on MLP-A,45
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,45
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.992,0.992,PGD on MLP-A,45
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,45
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,45
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,45
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,45
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,45
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,45
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9895,0.9895,GCS on XGB,45
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.974,0.973,GCS on XGB,45
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,45
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.992,0.9915,GCS on XGB,45
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,46
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,46
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,46
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,46
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,46
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,46
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.986,0.986,PGD on MLP-A,46
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9705,0.9715,PGD on MLP-A,46
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,46
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9905,0.9905,PGD on MLP-A,46
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,46
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,46
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,46
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,46
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,46
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,46
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.986,0.986,GCS on XGB,46
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9705,0.975,GCS on XGB,46
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,46
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9905,0.99,GCS on XGB,46
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,47
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,47
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,47
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,47
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,47
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,47
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9905,0.9905,PGD on MLP-A,47
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.969,0.97,PGD on MLP-A,47
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,47
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9935,0.9935,PGD on MLP-A,47
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,47
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,47
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,47
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,47
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,47
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,47
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9905,0.9905,GCS on XGB,47
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.969,0.972,GCS on XGB,47
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,47
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9935,0.9935,GCS on XGB,47
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,48
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,48
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,48
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,48
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,48
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,48
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9865,0.9865,PGD on MLP-A,48
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9745,0.9755,PGD on MLP-A,48
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,48
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9905,0.9905,PGD on MLP-A,48
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,48
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,48
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,48
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,48
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,48
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,48
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9865,0.9865,GCS on XGB,48
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9745,0.9695,GCS on XGB,48
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,48
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9905,0.9905,GCS on XGB,48
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,49
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,49
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,49
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,49
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,49
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,49
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.987,0.987,PGD on MLP-A,49
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.968,0.968,PGD on MLP-A,49
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,49
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9915,0.9915,PGD on MLP-A,49
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,49
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,49
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,49
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,49
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,49
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,49
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.987,0.987,GCS on XGB,49
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.968,0.972,GCS on XGB,49
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,49
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9915,0.9915,GCS on XGB,49
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,50
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,50
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,50
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,50
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,50
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,50
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9875,0.9875,PGD on MLP-A,50
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9685,0.9685,PGD on MLP-A,50
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,50
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9895,0.9895,PGD on MLP-A,50
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,50
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,50
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,50
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,50
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,50
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,50
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9875,0.9875,GCS on XGB,50
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9685,0.9625,GCS on XGB,50
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,50
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9895,0.9895,GCS on XGB,50
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,51
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A,51
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A,51
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A,51
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A,51
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A,51
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.989,0.989,PGD on MLP-A,51
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9735,0.975,PGD on MLP-A,51
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A,51
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.992,0.992,PGD on MLP-A,51
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB,51
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB,51
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB,51
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB,51
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB,51
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB,51
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.989,0.989,GCS on XGB,51
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.9735,0.9785,GCS on XGB,51
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB,51
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.992,0.9915,GCS on XGB,51

@@ -154,15 +154,20 @@ def exp_epsilon(S):
 
 
 def exp_loose(S, rho=0.3):
-    """Ablation: the usual unconstrained feature-space threat model (all features free, no derived-feature handling)."""
+    """Ablation: the usual unconstrained feature-space threat model (all features free, no derived-feature handling),
+    against our feasible attacker. Both variants' output is validated against the CONSTRAINED schema's capability
+    model (free/frozen features, directions, budget) rather than whichever schema produced the sample - otherwise
+    the loose schema trivially has no frozen features to violate (everything is free by its own definition), which
+    silently hides most of what "unconstrained" actually violates."""
     rows = []
+    ref_schema = schema_for(S, rho, "constrained")
     for mode in ("loose", "constrained"):
         schema = schema_for(S, rho, mode)
         for src in NAMES:
             for atk in (("PGD", "GCS") if S["clfs"][src].differentiable else ("GCS",)):
                 x_adv, q, dt = craft(S, schema, atk, src, tag=mode)
                 ev, _ = outcomes(S, x_adv)
-                v = schema.validate(S["x0"], x_adv)
+                v = ref_schema.validate(S["x0"], x_adv)
                 row = dict(seed=S["seed"], mode=mode, source=src, attack=atk, evasion=float(ev[:, NAMES.index(src)].mean()), queries=q)
                 row.update({k: val for k, val in v.items() if not k.startswith("_")})
                 rows.append(row)

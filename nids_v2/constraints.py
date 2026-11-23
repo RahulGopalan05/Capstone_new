@@ -202,7 +202,8 @@ class Schema:
         # budget / direction on free features (integer rounding may add < 0.5 units)
         b = self.budget(x0); dlt = x1[:, self.fi] - x0[:, self.fi]
         slack = 0.5 + 1e-6
-        over = torch.zeros_like(dlt, dtype=torch.bool)
+        over = dlt.abs() > (b + slack)
+        out["free feature over budget"] = over.any(1).float().mean().item()
         rel = (dlt.abs() / torch.maximum(x0[:, self.fi].abs(), self.med[self.fi]).clamp(min=1e-12)).max(1).values
         out["_realised max relative change (median)"] = rel.median().item()
         out["_realised max relative change (95th pct)"] = torch.quantile(rel, 0.95).item()

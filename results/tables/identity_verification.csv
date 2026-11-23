@@ -1,0 +1,22 @@
+check,clean_rate,adversarial_rate,attack
+zero-perturbation maps a flow to itself (max abs diff),,1.1641532182693481e-10,
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,PGD on MLP-A
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,PGD on MLP-A
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,PGD on MLP-A
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,PGD on MLP-A
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,PGD on MLP-A
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,PGD on MLP-A
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9905,0.9905,PGD on MLP-A
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.969,0.97,PGD on MLP-A
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,PGD on MLP-A
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9935,0.9935,PGD on MLP-A
+Fwd Pkt Len Mean = TotLen Fwd Pkts / Tot Fwd Pkts,1.0,1.0,GCS on XGB
+Subflow Fwd Pkts = Tot Fwd Pkts,1.0,1.0,GCS on XGB
+Subflow Fwd Byts = TotLen Fwd Pkts,1.0,1.0,GCS on XGB
+Down/Up Ratio = floor(Tot Bwd Pkts / Tot Fwd Pkts),1.0,1.0,GCS on XGB
+Pkt Len Var = Pkt Len Std^2,1.0,1.0,GCS on XGB
+"Pkt Len Max = max(Fwd Pkt Len Max, Bwd Pkt Len Max)",1.0,1.0,GCS on XGB
+"Pkt Len Min = min(Fwd Pkt Len Min, Bwd Pkt Len Min)",0.9905,0.9905,GCS on XGB
+Flow IAT Mean ~ Flow Duration / (Tot Fwd + Tot Bwd Pkts - 1),0.969,0.972,GCS on XGB
+Fwd Pkts/s = Tot Fwd Pkts / Flow Duration * 1e6,1.0,1.0,GCS on XGB
+Fwd IAT Mean = Fwd IAT Tot / (Tot Fwd Pkts - 1),0.9935,0.9935,GCS on XGB

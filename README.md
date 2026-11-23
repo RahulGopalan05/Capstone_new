@@ -140,6 +140,16 @@ The first version (`old/`) trained six models on a SMOTE-free CICIDS2018 subset 
 * Results were only printed, never saved (2018 average transfer matrix, direct-evasion table, adversarial samples); 2017 and 2018 outputs were mixed in the same folders. -> Every experiment writes CSVs per seed; datasets are kept in separate namespaces.
 * Attack randomness was unseeded and process-dependent (`hash()` of strings). -> deterministic seeds (`zlib.crc32`).
 
+### E. Corrections found by an independent post-hoc review (v2.1)
+
+An independent review of the manuscript, cross-checked against this code and `results/`, found three real bugs in the feasibility ablation (Section VI-B of the paper):
+
+* `exp_loose` validated each attacker's output against *its own* schema's notion of "frozen". For the unconstrained attacker every feature is free by that schema's own definition, so the "frozen feature modified" check was always 0% for it — the unconstrained attacker's true capability violations were underreported. Fixed: both variants are now validated against the constrained schema's real capability model (`nids_v2/constraints.py`, `nids_v2/experiments.py: exp_loose`). The honest "unconstrained attacker violates >=1 rule" rate rose from 89-100% to 97-100%.
+* `Schema.validate`'s per-feature budget-overshoot flag was computed but never assigned (dead code), so "exceeds its perturbation budget" was never actually checked. Fixed in `constraints.py`; this is now the only rule the constrained attacker does not satisfy perfectly (1.8-13.6% of flows, matching the repair-driven budget overshoot the paper already reports in Section IV).
+* `analysis.py: t_loose` averaged evasion across both attack methods (PGD and GCS) instead of taking the stronger one per seed, understating the "strongest available attack" figure reported for the constrained attacker (28-76% instead of the correct 28-79%).
+
+`nids_v2/verify_identities.py` is new: an independently-coded check (outside `constraints.py`) that adversarial flows satisfy the same CICFlowMeter feature identities as real flows, and that a zero perturbation maps a flow to itself exactly. The paper previously asserted this without a runnable check backing it.
+
 ---
 
 ## Reproducing the results
@@ -161,6 +171,8 @@ python -m nids_v2.experiments 42,43,44,45,46 all cic2017
 # 5. aggregate tables and figures
 python -m nids_v2.analysis robust audit
 python -m nids_v2.analysis cic2017_robust
+# 6. independent identity check (optional, ~1 min)
+python -m nids_v2.verify_identities 42
 ```
 
 Regenerating only the tables/figures from the committed results (no data or GPU needed):

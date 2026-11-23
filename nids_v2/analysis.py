@@ -165,9 +165,12 @@ def t_class_attack(key="robust"):
 
 
 def t_loose(key="robust"):
+    """For each (mode, source, seed), keep only the strongest attack (by evasion) and its own validity rate - not an
+    average across attacks, which would understate "strongest available attack" and mix unrelated validity rates."""
     l = load("loose", key)
     if l.empty: return l
-    g = l.groupby(["mode", "source"]).agg(evasion=("evasion", "mean"), invalid=("ANY violation", "mean")).reset_index()
+    best = l.loc[l.groupby(["mode", "source", "seed"]).evasion.idxmax()]
+    g = best.groupby(["mode", "source"]).agg(evasion=("evasion", "mean"), invalid=("ANY violation", "mean")).reset_index()
     return save_table(g, f"loose_vs_constrained_{key}")
 
 

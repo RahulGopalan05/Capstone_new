@@ -5,7 +5,7 @@ The datasets are large public benchmarks and are **not** stored in this reposito
 ```
 data/
 ├── CSE-CIC-IDS2018/        14 per-scenario CSV files (Bot.csv, DDOS attack-HOIC.csv, ..., SSH-Bruteforce.csv), 78 CICFlowMeter features + Label
-├── CIC-IDS-2017/           8 per-day parquet files (Benign-Monday-no-metadata.parquet, ..., WebAttacks-Thursday-no-metadata.parquet)
+├── CIC-IDS2017/            8 per-day parquet files (Benign-Monday-no-metadata.parquet, ..., WebAttacks-Thursday-no-metadata.parquet)
 └── processed/              created automatically (audited subsets and hash tables cached here)
 ```
 
